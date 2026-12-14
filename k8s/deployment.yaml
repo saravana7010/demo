@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ci-cd-lab
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: intern-demo
+  namespace: ci-cd-lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: intern-demo
+  template:
+    metadata:
+      labels:
+        app: intern-demo
+    spec:
+      containers:
+        - name: intern-demo
+          image: sarvana/intern-demo:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: intern-demo
+  namespace: ci-cd-lab
+spec:
+  type: ClusterIP
+  selector:
+    app: intern-demo
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+
