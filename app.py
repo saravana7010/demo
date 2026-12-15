@@ -3,8 +3,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        message = b"Hello from the interns' CI/CD pipeline! - V2 \n"
-
+        message = b"Hello Guys u were welcomed by saravana: / v2 "
         self.send_response(200)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.send_header("Content-Length", str(len(message)))
